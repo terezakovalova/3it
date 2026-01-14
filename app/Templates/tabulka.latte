@@ -1,0 +1,20 @@
+{layout 'layout.latte'}
+{varType array $res}
+{block body}
+   <a href="/download">Stáhnout data</a>
+   <hr>
+   {if count($res) > 0}
+   <table>
+   {foreach $res as $row}
+      <tr>
+         <td>{$row['id']}</td>
+         <td>{$row['jmeno']|noescape}</td>
+         <td>{$row['prijmeni']|noescape}</td>
+         <td>{$row['datum']|date:'j.n.Y H:i'}</td>
+      </tr>
+   {/foreach}
+   </table>
+   {else}
+   <p>Žádné záznamy.</p>
+   {/if}
+{/block}
